@@ -3,10 +3,10 @@
 // Pure Visual DevOps Path - Minimal Text, Infinite Loop Animation
 
 const devopsPath = [
-  { step: "01", icon: "🔀", title: "Git", link: "/devops/git/git-01-מבוא-ומושגי-יסוד/", color: "#f14e32" },
-  { step: "02", icon: "⚙️", title: "CI/CD", link: "/devops/cicd/01-מבוא-ל-cicd/", color: "#2088ff" },
-  { step: "03", icon: "🐳", title: "Docker", link: "/devops/docker/01-מבוא-ל-docker/", color: "#2496ed" },
-  { step: "04", icon: "☸️", title: "Kubernetes", link: "/devops/kubernetes/01-mavo-vearchitectura/", color: "#326ce5" },
+  { step: "01", icon: "🔀", title: "Git", desc: "ניהול גרסאות וזרימת עבודה בצוות", link: "/devops/git/git-01-מבוא-ומושגי-יסוד/", color: "#f14e32" },
+  { step: "02", icon: "⚙️", title: "CI/CD", desc: "בנייה, בדיקות ופריסה אוטומטית", link: "/devops/cicd/01-מבוא-ל-cicd/", color: "#2088ff" },
+  { step: "03", icon: "🐳", title: "Docker", desc: "קונטיינרים, images ו-Dockerfile", link: "/devops/docker/01-מבוא-ל-docker/", color: "#2496ed" },
+  { step: "04", icon: "☸️", title: "Kubernetes", desc: "תזמור קונטיינרים בקנה מידה", link: "/devops/kubernetes/01-mavo-vearchitectura/", color: "#326ce5" },
 ];
 
 const topics = [
@@ -70,6 +70,12 @@ const topics = [
           <span>Royi <span class="highlight">Guides</span></span>
           <span class="logo-desc">- מדריכים ל DEVOPS בעברית</span>
         </a>
+        <nav class="nav-links" aria-label="ניווט ראשי">
+          <a href="/about/">אודות</a>
+          <a href="https://royiy.github.io/" target="_blank" rel="noopener">פורטפוליו</a>
+          <a href="https://github.com/royiy" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/royi-yahud/" target="_blank" rel="noopener">LinkedIn</a>
+        </nav>
       </div>
     </header>
 
@@ -77,6 +83,13 @@ const topics = [
       <!-- Hero: Infinite DevOps Loop with Stages -->
       <section class="hero-infinity fade-in-up">
         <div class="badge">CODE TO PRODUCTION</div>
+        <h1 class="hero-title">מדריכי DevOps וענן בעברית, מהשטח</h1>
+        <p class="hero-sub">מסלולי למידה מעשיים לאנשי IT, System ו-Cloud שעוברים ל-DevOps: הסבר על ה״למה״, פקודות ודוגמאות שאפשר להריץ, ושאלות ראיון בסוף כל סדרה.</p>
+        <div class="hero-cta">
+          <a class="cta-primary" href="/devops/git/git-01-מבוא-ומושגי-יסוד/">התחילו כאן: מסלול DevOps</a>
+          <a class="cta-secondary" href="/about/">מי כתב את המדריכים?</a>
+        </div>
+        <p class="hero-meta">20+ תחומים &middot; Docker, Kubernetes, Terraform, AWS, Linux ועוד &middot; חינם ופתוח לכולם</p>
         
         <!-- Animated DevOps Infinity SVG -->
         <div class="infinity-wrapper">
@@ -144,11 +157,16 @@ const topics = [
 
       <!-- Glassmorphism Pipeline Cards -->
       <section class="pipeline-section fade-in-up delay-1">
+        <div class="container text-center">
+          <h2 class="section-title">מסלול DevOps מומלץ, לפי הסדר</h2>
+          <p class="section-sub">מתחילים מ-Git ומתקדמים צעד-צעד עד Kubernetes. כל סדרה מסתיימת בשאלות ראיון ובמשחק למידה.</p>
+        </div>
         <div class="container steps-grid">
           {devopsPath.map(step => (
             <a href={step.link} class="step-card" style={`--accent: ${step.color}`}>
               <div class="step-num">{step.step}</div>
               <h2><span aria-hidden="true">{step.icon}</span> {step.title}</h2>
+              <p class="step-desc">{step.desc}</p>
             </a>
           ))}
         </div>
@@ -157,6 +175,8 @@ const topics = [
       <!-- Minimal Tech Stack Grid -->
       <section class="stack-section fade-in-up delay-2">
         <div class="container text-center">
+          <h2 class="section-title">כל התחומים</h2>
+          <p class="section-sub">ענן, מערכות, רשתות ואבטחה, אוטומציה ועוד. בחרו תחום וקפצו למדריך הראשון בסדרה.</p>
           <div class="tech-grid">
             {topics.map(tech => (
               <a href={tech.link} class="tech-card">
@@ -164,6 +184,20 @@ const topics = [
                 <span class="tech-name">{tech.title}</span>
               </a>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- About the author -->
+      <section class="about-section fade-in-up delay-3">
+        <div class="container">
+          <div class="about-card">
+            <h2 class="section-title">נעים להכיר, אני רועי יהוד</h2>
+            <p>Cloud &amp; DevOps Infrastructure Engineer עם 15+ שנות ניסיון ב-IT, מתוכן 7+ שנים ב-System Administration. כיום System &amp; Cloud Administrator ב-MalamTeam, מוסמך AWS Solutions Architect ו-HashiCorp Terraform Associate. את המדריכים כתבתי מהניסיון בשטח, כדי שיהיה בעברית ברורה מה שלמדתי בדרך הארוכה.</p>
+            <div class="hero-cta">
+              <a class="cta-primary" href="/about/">עוד עליי</a>
+              <a class="cta-secondary" href="https://royiy.github.io/" target="_blank" rel="noopener">הפורטפוליו שלי</a>
+            </div>
           </div>
         </div>
       </section>
@@ -391,6 +425,34 @@ const topics = [
       @keyframes fadeInUp {
         to { opacity: 1; transform: translateY(0); }
       }
+
+
+      /* Nav links */
+      .nav-inner { justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+      .nav-links { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+      .nav-links a { color: var(--text-dim); text-decoration: none; font-weight: 600; transition: color 0.2s; }
+      .nav-links a:hover { color: var(--primary); }
+
+      /* Hero copy */
+      .hero-title { font-size: clamp(1.9rem, 5vw, 3.2rem); font-weight: 800; text-align: center; line-height: 1.2; margin-bottom: 1rem; }
+      .hero-sub { max-width: 720px; text-align: center; color: var(--text-dim); font-size: 1.15rem; line-height: 1.7; margin-bottom: 1.75rem; }
+      .hero-cta { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; margin-bottom: 1rem; }
+      .cta-primary { background: var(--primary); color: #04121a; font-weight: 800; padding: 0.8rem 1.6rem; border-radius: 99px; text-decoration: none; transition: transform 0.2s; }
+      .cta-primary:hover { transform: translateY(-2px); }
+      .cta-secondary { border: 1px solid var(--border); color: var(--text); font-weight: 600; padding: 0.8rem 1.6rem; border-radius: 99px; text-decoration: none; background: var(--surface); transition: background 0.2s; }
+      .cta-secondary:hover { background: var(--surface-hover); }
+      .hero-meta { color: var(--text-dim); font-size: 0.95rem; text-align: center; margin-bottom: 2.5rem; }
+      .badge { margin-bottom: 1.5rem; }
+      .hero-infinity { padding-top: 2.5rem; }
+
+      /* Sections */
+      .section-title { font-size: 1.7rem; font-weight: 800; margin-bottom: 0.5rem; }
+      .section-sub { color: var(--text-dim); max-width: 640px; margin: 0 auto 2rem; line-height: 1.7; }
+      .step-desc { color: var(--text-dim); font-size: 0.95rem; text-align: center; margin-top: 0.5rem; line-height: 1.6; }
+      .about-section { padding: 0 0 3rem; }
+      .about-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 2.5rem 2rem; text-align: center; backdrop-filter: blur(10px); }
+      .about-card p { color: var(--text-dim); max-width: 720px; margin: 0 auto 1.75rem; line-height: 1.8; font-size: 1.05rem; }
+      @media (max-width: 600px) { .nav-inner { justify-content: center; } }
 
       /* Responsive */
       @media (max-width: 900px) {
