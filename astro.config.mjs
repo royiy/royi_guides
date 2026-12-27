@@ -3,9 +3,38 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
 
+// Support explicit heading IDs in Markdown, e.g. `## Title {#custom-id}`.
+// Starlight/Astro do not handle this syntax out of the box, so without this
+// plugin the `{#...}` part leaks into the rendered heading, the table of
+// contents and the search index. This strips it from the visible text and
+// applies it as the heading's id, preserving in-article anchor links.
+function remarkCustomHeadingIds() {
+	return (tree) => {
+		const visit = (node) => {
+			if (node.type === 'heading' && Array.isArray(node.children) && node.children.length > 0) {
+				const last = node.children[node.children.length - 1];
+				if (last.type === 'text') {
+					const match = last.value.match(/\s*\{#([^\s}]+)\}\s*$/);
+					if (match) {
+						last.value = last.value.slice(0, match.index).trimEnd();
+						node.data = node.data || {};
+						node.data.hProperties = { ...(node.data.hProperties || {}), id: match[1] };
+					}
+				}
+			}
+			if (Array.isArray(node.children)) node.children.forEach(visit);
+		};
+		visit(tree);
+	};
+}
+
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://royi-guides.vercel.app',
+
+	markdown: {
+		remarkPlugins: [remarkCustomHeadingIds],
+	},
 
 	integrations: [
 		sitemap(),
